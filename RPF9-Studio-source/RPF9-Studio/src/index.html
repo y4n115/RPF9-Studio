@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1117">
+  <title>RPF9 Studio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="titlebar">
+      <div class="brand"><div class="brand-mark">R9</div><span>RPF9 <b>STUDIO</b></span></div>
+      <div class="titlebar-center">RAGE Archive Explorer <span class="title-sep">/</span> Editor</div>
+      <div class="titlebar-actions"><button class="icon-button" id="themeInfo" title="About RPF9 Studio">ⓘ</button><span class="window-dot"></span></div>
+    </header>
+    <nav class="toolbar" aria-label="Archive actions">
+      <button class="tool-button primary" id="openArchive"><span class="tool-icon">↗</span> Open .RPF...</button>
+      <button class="tool-button" id="openFolder"><span class="tool-icon">▣</span> Open Folder...</button>
+      <button class="tool-button" id="setRpf9Executable" title="Select the matching game_scarlett_master.exe; key tables are derived locally"><span class="tool-icon">🔑</span> Game EXE...</button>
+      <button class="tool-button" id="setRpf9Names" title="Load a local RPF9 names list: plain or tab-separated text, or gzip-compressed text"><span class="tool-icon">⌕</span> Names...</button>
+      <button class="tool-button" id="backArchive" disabled title="Return to parent archive"><span class="tool-icon">←</span> Back</button>
+      <button class="tool-button" id="generateSample"><span class="tool-icon">✳</span> Generate Test RPF9...</button>
+      <span class="toolbar-divider"></span>
+      <button class="tool-button" id="injectFile" disabled><span class="tool-icon">＋</span> Inject File...</button>
+      <button class="tool-button" id="extractEntry" disabled><span class="tool-icon">⇩</span> Extract</button>
+      <button class="tool-button" id="replaceEntry" disabled><span class="tool-icon">◫</span> Replace</button>
+      <button class="tool-button" id="renameEntry" disabled><span class="tool-icon">✎</span> Rename</button>
+      <button class="tool-button" id="deleteEntry" disabled><span class="tool-icon">×</span> Delete</button>
+      <span class="toolbar-spacer"></span>
+      <button class="tool-button" id="undo" disabled title="Undo (Ctrl+Z)"><span class="tool-icon">↶</span> Undo</button>
+      <button class="tool-button" id="redo" disabled title="Redo (Ctrl+Y)"><span class="tool-icon">↷</span> Redo</button>
+      <button class="tool-button save-button" id="repack" disabled><span class="tool-icon">⬇</span> Export / Repack .RPF...</button>
+    </nav>
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="panel-heading"><div><span class="panel-kicker">BROWSER</span><h2>Archive tree</h2></div><button class="icon-button small" id="refreshTree" title="Refresh">⟳</button></div>
+        <label class="search-box"><span>⌕</span><input id="treeSearch" type="search" placeholder="Filter files..." autocomplete="off"><kbd>Ctrl K</kbd></label>
+        <div class="tree-meta"><span id="treeCount">No archive loaded</span><span class="lock-indicator" id="treeLock">◇</span></div>
+        <div id="archiveTree" class="archive-tree" role="tree" aria-label="Archive contents">
+          <div class="empty-tree"><div class="empty-icon">▤</div><strong>No archive open</strong><span>Open an RPF file or generate a sample archive to begin.</span></div>
+        </div>
+        <div class="sidebar-footer"><span class="legend-dot folder-dot"></span> Folder <span class="legend-dot file-dot"></span> File <span class="legend-dot changed-dot"></span> Modified</div>
+      </aside>
+      <section class="inspector">
+        <div class="archive-banner" id="archiveBanner">
+          <div class="archive-avatar">RPF</div><div class="archive-title"><span class="eyebrow">CURRENT ARCHIVE</span><strong id="archiveName">No archive loaded</strong><span class="archive-path" id="archivePath">Choose an archive to inspect its contents.</span></div>
+          <div class="banner-stats"><div><span>VERSION</span><b id="versionValue">—</b></div><div><span>DETECTED MAGIC</span><b id="detectedMagic">—</b></div><div><span>ENTRIES</span><b id="entryValue">—</b></div><div><span>FILE SIZE</span><b id="sizeValue">—</b></div></div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Inspector views">
+          <button class="tab active" data-tab="preview" role="tab" aria-selected="true"><span class="tab-icon">◉</span> Preview</button>
+          <button class="tab" data-tab="text" role="tab" aria-selected="false"><span class="tab-icon">¶</span> Text</button>
+          <button class="tab" data-tab="hex" role="tab" aria-selected="false"><span class="tab-icon">▦</span> Bytes (advanced)</button>
+          <span class="tab-spacer"></span><span class="selection-label" id="selectionLabel">No selection</span>
+        </div>
+        <div class="tab-content hidden" id="tab-hex" role="tabpanel">
+          <div class="view-toolbar"><div><span class="view-title">HEX VIEW</span><span class="view-subtitle" id="hexMeta">Select a file to inspect bytes</span></div><div class="view-actions"><label class="offset-jump">GO TO <input id="hexOffset" type="text" inputmode="text" placeholder="0x0" aria-label="Hex offset"><button class="mini-button" id="jumpOffset">Go</button></label><label class="toggle-label"><input type="checkbox" id="editHex"><span class="toggle"></span> Edit bytes</label><select id="endian"><option value="le">Little Endian</option><option value="be">Big Endian</option></select></div></div>
+          <div class="hex-layout"><div class="hex-pane"><div class="hex-header"><span>OFFSET</span><span>00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F</span><span>ASCII</span></div><div id="hexGrid" class="hex-grid"><div class="view-empty">Select an entry from the archive tree to view its bytes.</div></div></div><aside class="decoder"><div class="decoder-heading">DATA INSPECTOR</div><div class="decoder-row"><span>OFFSET</span><b id="decoderOffset">—</b></div><div class="decoder-row"><span>UINT8</span><b id="decodeU8">—</b></div><div class="decoder-row"><span>UINT16</span><b id="decodeU16">—</b></div><div class="decoder-row"><span>UINT32</span><b id="decodeU32">—</b></div><div class="decoder-row"><span>FLOAT32</span><b id="decodeF32">—</b></div><div class="decoder-note">Select a byte in the hex grid to decode a value.</div></aside></div>
+          <div class="hex-footer"><span id="byteCount">0 bytes</span><span>16 bytes / row</span><span id="cursorOffset">Cursor: —</span></div>
+        </div>
+        <div class="tab-content hidden" id="tab-text" role="tabpanel">
+          <div class="view-toolbar"><div><span class="view-title">TEXT / STRUCTURED DATA</span><span class="view-subtitle" id="textMeta">XML, JSON, text and PSO signature inspection</span></div><div class="view-actions"><button class="mini-button" id="formatText">Format JSON</button><button class="mini-button commit-button" id="saveText" disabled>Apply edit</button></div></div>
+          <textarea id="textEditor" class="text-editor" spellcheck="false" placeholder="Select a text or structured-data entry to inspect it..."></textarea>
+          <div class="editor-footer"><span id="textEncoding">UTF-8 · read only</span><span>Ctrl+S applies changes to the transaction log</span></div>
+        </div>
+        <div class="tab-content" id="tab-preview" role="tabpanel">
+          <div class="view-toolbar"><div><span class="view-title">MEDIA PREVIEW</span><span class="view-subtitle" id="previewMeta">DDS textures and WAV audio are previewed locally</span></div><span class="format-badge" id="previewType">NO SELECTION</span></div>
+          <div id="mediaPreview" class="media-preview"><div class="view-empty">Select a DDS texture or WAV audio entry to preview it.</div></div>
+        </div>
+        <div class="notice-bar" id="noticeBar"><span class="notice-icon">ⓘ</span><span id="noticeText">Open an archive to begin. RPF9 Studio's sample format is fully editable; other RPF variants are inspected conservatively.</span><button id="dismissNotice" class="icon-button small" aria-label="Dismiss">×</button></div>
+      </section>
+    </main>
+    <footer class="statusbar"><div class="status-left"><span class="status-led"></span><span id="statusMessage">Ready</span><span class="status-divider"></span><span>Archive: <b id="statusVersion">—</b></span><span>TOC: <b id="tocStatus" class="status-muted">—</b></span></div><div class="status-right"><span>Changes <b id="pendingCount">0</b></span><span class="status-divider"></span><span id="statusCursor">Offset: —</span><span class="status-divider"></span><span class="status-brand">RPF9 STUDIO <b>v0.1</b></span></div></footer>
+    <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  </div>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

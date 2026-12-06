@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "RPF9 Studio",
+  "version": "0.1.0",
+  "identifier": "com.rpf9studio.app",
+  "build": {
+    "frontendDist": "../src"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "RPF9 Studio — RAGE Archive Explorer & Editor",
+        "width": 1400,
+        "height": 900,
+        "minWidth": 1000,
+        "minHeight": 700,
+        "decorations": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "msi"],
+    "icon": ["icons/icon.ico"],
+    "resources": [
+      "THIRD_PARTY_NOTICES.md",
+      "resources/ViceViewerVI-LICENSE.txt",
+      "resources/OpenVI-CE-LICENSE.txt",
+      "resources/OpenVI-CE-NOTICE.txt"
+    ],
+    "windows": {
+      "nsis": {
+        "installMode": "currentUser"
+      }
+    }
+  }
+}

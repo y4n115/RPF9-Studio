@@ -1,0 +1,11 @@
+Copyright (c) 2026 OpenVI-CE. All rights reserved.
+
+GTA6-StringsDatabase, including the name lists, hash lists and tools in this repository, is the work of OpenVI-CE.
+Publication on GitHub does not grant a licence to copy, redistribute or reuse this work beyond what
+GitHub's Terms of Service allow, unless OpenVI-CE gives written permission. Any permitted use must credit OpenVI-CE
+and keep the OpenVI-CE notices, as described in NOTICE.
+
+Contributions submitted by pull request may be included in this work under the same terms.
+
+OpenVI-CE is not affiliated with, endorsed by or sponsored by Rockstar Games or Take-Two Interactive.
+Grand Theft Auto and Grand Theft Auto VI are trademarks of Take-Two Interactive Software, Inc.

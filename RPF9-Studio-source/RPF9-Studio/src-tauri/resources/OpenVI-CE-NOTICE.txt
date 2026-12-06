@@ -1,0 +1,9 @@
+GTA6-StringsDatabase
+Copyright (c) 2026 OpenVI-CE. All rights reserved.
+
+This database of Grand Theft Auto VI file names was built and is maintained by OpenVI-CE.
+Source: https://github.com/OpenVI-CE-Team/GTA6-StringsDatabase
+
+Any use, copy, mirror, derivative list, dataset or model output that draws on this data must credit
+"OpenVI-CE (GTA6-StringsDatabase)" and link to the source above. The OpenVI-CE header at the top of each data file
+must be kept.
